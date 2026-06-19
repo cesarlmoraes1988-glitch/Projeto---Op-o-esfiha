@@ -1,0 +1,202 @@
+:root {                     /* Variáveis de cor e estilo para fácil manutenção */
+  --primary:   #eabd0b;   /* Amarelo vibrante — cor principal */
+  --secondary: #801517;   /* Vermelho escuro — contraste */
+  --dark:      #0f0a04;   /* Preto quase puro — para texto escuro e detalhes */
+  --card:      #1c1208;   /* Marrom escuro — para fundos de cards e seções escuras */
+  --text:      #fff;      /* Branco puro — para texto principal */  
+  --muted:     #ddd;      /* Cinza claro — para texto secundário e elementos desativados */
+  --radius:    16px;        /*  Raio de borda para cantos arredondados */
+}
+
+* {                             /* Reset básico para garantir consistência entre navegadores */
+  margin: 0;                    /* Remove margens padrão */
+  padding: 0;                   /* Remove preenchimento padrão */ 
+  box-sizing: border-box;       /* Define box-sizing para incluir padding e border na largura total */
+}
+
+body {                                /* Estilos globais para o corpo da página */
+  font-family: Nunito, sans-serif;    /* Fonte moderna e legível */
+  background: var(--secondary);         /* Fundo amarelo vibrante para toda a página */
+  color: var(--text);                 /* Cor do texto principal (branco) */
+}
+
+a {                                     /*  Estilos para links */
+  color: inherit;                       /* Herda a cor do elemento pai (normalmente branco) */
+  text-decoration: none;                /* Remove sublinhado padrão dos links */
+}
+
+img {                                     /* Estilos para imagens */
+  max-width: 100%;                        /* Impede que imagens excedam a largura do contêiner */
+  display: block;                         /* Remove espaço em branco abaixo das imagens (alinhamento de linha) */
+}
+
+.container {                                /* Classe genérica para centralizar conteúdo e limitar largura */
+  width: min(1200px, 90%);                  /* Largura máxima de 1200px ou 90% da largura da tela, o que for menor */
+  margin: auto;                             /* Centraliza horizontalmente o contêiner */
+}
+
+.header {                                     /* Barra de navegação fixa no topo */
+  position: fixed;                            /* Fixa o header no topo da página */
+  width: 100%;                                /* Ocupa toda a largura da tela */
+  padding: 0;                                 /* sem padding extra — altura definida pelo inner */
+  z-index: 1000;                              /* Garante que o header fique acima de outros elementos */
+  background: var(--secondary);               /* fundo vermelho escuro igual à imagem */
+}
+
+.header.scrolled {                            /* Classe adicionada via JS quando o usuário rola a página */
+  background: rgba(10, 10, 10, 0.85);       /* Fundo escuro semi-transparente para melhor legibilidade ao rolar */
+  backdrop-filter: blur(10px);                 /* Efeito de desfoque para suavizar o fundo quando rolado */
+}
+
+
+.header__inner {                                /* Container interno para centralizar o conteúdo do header */
+  height: 80px;                                 /* Altura fixa para o header */
+  padding: 0 20px;                              /* Espaçamento horizontal interno */
+  display: flex;                                /* Flexbox para alinhar itens horizontalmente */
+  justify-content: center;                      /* ← centraliza o <nav> */
+  align-items: center;                          /* Centraliza verticalmente os itens dentro do header */
+}
+
+.nav__list {                                      /* Lista de navegação dentro do header */
+  display: flex;                                  /* Flexbox para alinhar os links horizontalmente */
+  gap: 40px;                                      /* Espaçamento entre os links de navegação */   
+  list-style: none;                               /* Remove marcadores de lista padrão */
+}
+
+.nav__link {                                      /* Estilos para os links de navegação */
+  font-size: 1.1rem;                              /* Tamanho de fonte um pouco maior para melhor legibilidade */  
+  font-weight: 600;                               /* Peso da fonte para destacar os links */
+  color: var(--text);                             /* Cor do texto dos links (branco) */
+  transition: color 0.2s;                         /* Transição suave para a mudança de cor ao passar o mouse */
+}
+
+.nav__link:hover {                                /* Efeito de hover para os links de navegação */
+  color: var(--primary);                          /* Muda a cor para amarelo vibrante ao passar o mouse */
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+    background:var(--secondary);
+    min-height:100vh;
+}
+
+.unidades{
+    max-width:1200px;
+    margin:auto;
+    padding:40px 20px;
+    text-align:center;
+}
+
+.unidades h1{
+    color:#fff;
+    margin-bottom:30px;
+    font-size:32px;
+}
+
+.cards{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#f2c300;
+    width:240px;
+    border-radius:5px;
+    padding:12px;
+    box-shadow:0 5px 10px rgba(0,0,0,.3);
+}
+
+.card img{
+    width:100%;
+    height:130px;
+    object-fit:cover;
+    border-radius:4px;
+}
+
+.card h2{
+    color:#000;
+    font-size:36px;
+    line-height:35px;
+    margin:10px 0;
+    font-weight:bold;
+}
+
+.endereco{
+    background:#8b0000;
+    color:#fff;
+    padding:8px;
+    border-radius:4px;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.btn-beefood,.btn-ifood{
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    font-weight:bold;
+    padding:10px;
+    border-radius:4px;
+    margin-top:8px;
+    transition:.3s;
+}
+.btn-whatsapp{
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    font-weight:bold;
+    padding:10px;
+    border-radius:4px;
+    margin-top:8px;
+    transition:.3s;
+}
+
+.btn-beefood{
+    background:#4439eb;
+}
+
+.btn-ifood{
+    background:#e20606;
+}
+
+.btn-whatsapp{
+    background:#3dc350;
+}
+
+.btn-beefood:hover{
+    background:#222;
+}
+
+.btn-whatsapp:hover{
+    background:#6b0000;
+}
+
+/* Responsivo */
+
+@media(max-width:768px){
+
+    .unidades h1{
+        font-size:24px;
+    }
+
+    .card{
+        width:100%;
+        max-width:320px;
+    }
+}

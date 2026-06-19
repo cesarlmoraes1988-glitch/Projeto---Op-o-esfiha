@@ -1,0 +1,387 @@
+@charset "UTF-8";
+
+:root {                     /* Variáveis de cor e estilo para fácil manutenção */
+  --primary:   #eabd0b;   /* Amarelo vibrante — cor principal */
+  --secondary: #801517;   /* Vermelho escuro — contraste */
+  --dark:      #0f0a04;   /* Preto quase puro — para texto escuro e detalhes */
+  --card:      #1c1208;   /* Marrom escuro — para fundos de cards e seções escuras */
+  --text:      #fff;      /* Branco puro — para texto principal */  
+  --muted:     #ddd;      /* Cinza claro — para texto secundário e elementos desativados */
+  --radius:    16px;        /*  Raio de borda para cantos arredondados */
+}
+
+* {                             /* Reset básico para garantir consistência entre navegadores */
+  margin: 0;                    /* Remove margens padrão */
+  padding: 0;                   /* Remove preenchimento padrão */ 
+  box-sizing: border-box;       /* Define box-sizing para incluir padding e border na largura total */
+}
+
+body {                                /* Estilos globais para o corpo da página */
+  font-family: Nunito, sans-serif;    /* Fonte moderna e legível */
+  background: var(--primary);         /* Fundo amarelo vibrante para toda a página */
+  color: var(--text);                 /* Cor do texto principal (branco) */
+}
+
+a {                                     /*  Estilos para links */
+  color: inherit;                       /* Herda a cor do elemento pai (normalmente branco) */
+  text-decoration: none;                /* Remove sublinhado padrão dos links */
+}
+
+img {                                     /* Estilos para imagens */
+  max-width: 100%;                        /* Impede que imagens excedam a largura do contêiner */
+  display: block;                         /* Remove espaço em branco abaixo das imagens (alinhamento de linha) */
+}
+
+.container {                                /* Classe genérica para centralizar conteúdo e limitar largura */
+  width: min(1200px, 90%);                  /* Largura máxima de 1200px ou 90% da largura da tela, o que for menor */
+  margin: auto;                             /* Centraliza horizontalmente o contêiner */
+}
+
+/*========================================================================================================
+            HEADER  - navegação fixa no topo com fundo escuro e efeito de desfoque ao rolar
+========================================================================================================== */
+
+.header {                                     /* Barra de navegação fixa no topo */
+  position: fixed;                            /* Fixa o header no topo da página */
+  width: 100%;                                /* Ocupa toda a largura da tela */
+  padding: 0;                                 /* sem padding extra — altura definida pelo inner */
+  z-index: 1000;                              /* Garante que o header fique acima de outros elementos */
+  background: var(--secondary);               /* fundo vermelho escuro igual à imagem */
+}
+
+.header.scrolled {                            /* Classe adicionada via JS quando o usuário rola a página */
+  background: rgba(10, 10, 10, 0.85);       /* Fundo escuro semi-transparente para melhor legibilidade ao rolar */
+  backdrop-filter: blur(10px);                 /* Efeito de desfoque para suavizar o fundo quando rolado */
+}
+
+
+.header__inner {                                /* Container interno para centralizar o conteúdo do header */
+  height: 80px;                                 /* Altura fixa para o header */
+  padding: 0 20px;                              /* Espaçamento horizontal interno */
+  display: flex;                                /* Flexbox para alinhar itens horizontalmente */
+  justify-content: center;                      /* ← centraliza o <nav> */
+  align-items: center;                          /* Centraliza verticalmente os itens dentro do header */
+}
+
+.nav__list {                                      /* Lista de navegação dentro do header */
+  display: flex;                                  /* Flexbox para alinhar os links horizontalmente */
+  gap: 40px;                                      /* Espaçamento entre os links de navegação */   
+  list-style: none;                               /* Remove marcadores de lista padrão */
+}
+
+.nav__link {                                      /* Estilos para os links de navegação */
+  font-size: 1.1rem;                              /* Tamanho de fonte um pouco maior para melhor legibilidade */  
+  font-weight: 600;                               /* Peso da fonte para destacar os links */
+  color: var(--text);                             /* Cor do texto dos links (branco) */
+  transition: color 0.2s;                         /* Transição suave para a mudança de cor ao passar o mouse */
+}
+
+.nav__link:hover {                                /* Efeito de hover para os links de navegação */
+  color: var(--primary);                          /* Muda a cor para amarelo vibrante ao passar o mouse */
+}
+
+/* ============================================================================================================================================
+                                          HERO — vídeo de fundo + conteúdo centralizado
+   ========================================================================================================================================== */
+
+.hero {                                             /*  Container principal do hero, que cobre toda a altura da viewport */
+  position: relative;                               /* Necessário para posicionar os elementos filhos (vídeo e overlays) de forma absoluta */
+  min-height: 0vh;                                  /* Garante que o hero ocupe pelo menos a altura total da tela */
+  display: flex;                                    /* Flexbox para centralizar o conteúdo do hero */
+  flex-direction: column;                           /* Empilha os elementos (logo, título, descrição) verticalmente */      
+  align-items: flex-start;                          /* ← era center, agora gruda no topo */
+  justify-content: center;                          /*  Centraliza verticalmente o conteúdo do hero */
+  overflow: hidden;                                 /*  Evita que o conteúdo transborda */
+}
+
+
+.hero__video-wrapper {                                /* Container para o vídeo de fundo, posicionado atrás do conteúdo do hero */
+  position: absolute;                                 /*  Posiciona o vídeo de forma absoluta para cobrir toda a área do hero */
+  inset: 0;                                           /*  Garante que o vídeo cubra toda a área, incluindo pequenas margens para evitar bordas visíveis */
+  z-index: 0;                                         /*  Coloca o vídeo atrás do conteúdo do hero (que tem z-index: 3) e dos overlays (z-index: 1 e 2) */  
+}
+
+.hero__video-wrapper video {                          /* Estilos para o elemento de vídeo dentro do wrapper */   
+  width: 100%;                                        /*  Garante que o vídeo ocupe toda a largura do hero */
+  height: 100%;                                       /*  Ajusta a altura para 90% para evitar que o vídeo ultrapasse o topo e cause uma borda visível — mantém a parte mais importante do vídeo visível */
+  object-fit: cover;                                  /* cobre sem distorcer — igual background-size:cover */
+  display: block;                                     /* Remove espaço em branco abaixo do vídeo (alinhamento de linha) */                   
+}
+
+.hero__overlay {                                      /* Overlay escuro para melhorar a legibilidade do texto sobre o vídeo */
+  position: absolute;                                 /* Posiciona o overlay de forma absoluta para cobrir toda a área do hero */
+  inset: 0;                                           /* Garante que o overlay cubra toda a área, incluindo pequenas margens para evitar bordas visíveis */
+  background: rgba(0, 0, 0, 0.55);                  /* Fundo preto semi-transparente para escurecer o vídeo e melhorar a legibilidade do texto */
+  z-index: 50;                                        /* Coloca o overlay entre o vídeo (z-index: 0) e o conteúdo do hero (z-index: 3) */        
+}
+
+.hero__overlay-gradient {                             /* Overlay de gradiente para adicionar profundidade e foco ao conteúdo do hero */ 
+  position: absolute;                                 /* Posiciona o overlay de forma absoluta para cobrir toda a área do hero */
+  inset: 0;                                           /* Garante que o overlay cubra toda a área, incluindo pequenas margens para evitar bordas visíveis */
+  background: linear-gradient(                        /* Gradiente que vai do preto mais opaco no centro para um preto mais transparente nas bordas, criando um efeito de vinheta suave */
+    to right,                                         /* Direção do gradiente: da esquerda para a direita */
+    rgba(10, 3, 0, 0.75) 70%,                       /* Preto mais opaco no centro para focar a atenção no conteúdo do hero */
+    rgba(10, 3, 0, 0.10) 150%                       /* Preto mais transparente nas bordas para criar um efeito de vinheta suave, estendendo além do limite para evitar bordas visíveis */
+  );
+  z-index: 2;                                          /* Coloca o overlay de gradiente acima do overlay escuro (z-index: 1) e abaixo do conteúdo do hero (z-index: 3) para criar profundidade sem prejudicar a legibilidade do texto */
+}
+
+.hero__inner {                                        /* Container interno para o conteúdo do hero, posicionado acima dos overlays e do vídeo */
+  position: relative;                                 /* Necessário para garantir que o conteúdo do hero fique acima dos overlays e do vídeo, que têm z-index menores */
+  z-index: 3;                                         /* Garante que o conteúdo do hero fique acima dos overlays (z-index: 1 e 2) e do vídeo (z-index: 0) para garantir legibilidade e destaque */
+  display: flex;                                      /*  Flexbox para organizar o conteúdo do hero */
+  flex-direction: column;                             /* Empilha os elementos (logo, título, descrição) verticalmente */
+  align-items: center;                                /*  Centraliza horizontalmente o conteúdo do hero */
+  text-align: center;                                 /*  Centraliza o texto dentro do conteúdo do hero */
+  gap: 0;                                             /* Reduzido: remove o espaço entre os elementos para aproximar logo, título e descrição */
+  padding: 20px 20px 60px;                            /* Adicionado padding inferior para garantir que o conteúdo do hero não fique muito próximo da borda inferior, especialmente em telas menores */
+}
+
+.hero__content {                                       /* Container para o conteúdo do hero (logo, título, descrição) */
+  display: flex;                                        /* Flexbox para organizar o conteúdo do hero */
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;          /* ← reduzido: aproxima logo do texto */
+}
+
+/*
+  Logo/mascote no centro do hero
+  Tamanho controlado aqui — ajuste width conforme necessário
+*/
+.hero__logo {
+  width: 500px;             /* um pouco maior para ficar proporcional */
+  margin-bottom: 4px;       /* ← espaço mínimo entre mascote e título */
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,0.6));
+}
+
+.hero__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+  margin-top: -100px;    /* ← espaço controlado entre logo e título */
+}
+
+.hero__desc {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.6;
+}
+
+/* ============================================
+   FEATURES
+   ============================================ */
+
+.features {
+  padding: 20 px 20px;
+  background: var(--secondary);
+}
+
+/* ===== HISTÓRIA ===== */
+
+.about {
+    padding: 80px 20px;
+    background: var(--secondary);
+    color: #fff;
+}
+
+.about_inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about_content {
+    max-width: 900px;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #fff;
+    position: relative;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: #fff;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+
+.about_content h2 {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    font-weight: 400;
+    color: rgba(255,255,255,0.95);
+    text-align: justify;
+}
+
+.about_content h2 p {
+    margin-bottom: 20px;
+}
+
+.about_content strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* Efeito Hover */
+.about:hover {
+    transition: all .3s ease;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.08);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+
+    .about {
+        padding: 60px 15px;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+        text-align: center;
+    }
+
+    .section-title::after {
+        margin: 10px auto 0;
+    }
+
+    .about_content h2 {
+        font-size: 1rem;
+        text-align: left;
+    }
+}
+
+/* ============================================
+   SECTION HEADER (genérico)
+   ============================================ */
+
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--secondary);
+}
+
+.section-title {
+  font-size: 2.5rem;
+}
+
+.section-title em {
+  color: var(--secondary);
+}
+
+/* ============================================
+   TESTIMONIALS
+   ============================================ */
+
+.testimonials {
+  padding: 80px 0;
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.testimonial-card {
+  color: var(--text);
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--secondary);
+}
+
+.testimonial-card__stars {
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.testimonial-card__author {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.testimonial-card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+  background: #801517;
+  padding: 60px 0 20px;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer__social {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.footer__bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.footer__logo {
+  width: 200px;
+  margin-top: -50px;  /* Valores negativos movem para CIMA */
+  margin-left: 30px;  /* Valores positivos movem para a DIREITA */
+}
+
+
+
+
+
+/* ============================================
+   RESPONSIVO
+   ============================================ */
+
+@media (max-width: 768px) {
+  .testimonials__grid,
+  .footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .nav {
+    display: none;
+  }
+}
